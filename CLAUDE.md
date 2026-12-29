@@ -37,5 +37,5 @@ gh workflow run refresh.yml -R ankitpandey2708/ankitpandey2708
 - No alerts, issues or steps Ankit has to remember.
 - "Sort my new profile repos": suggest a topic and emoji for each repo under More; apply with `gh repo edit` only after
   Ankit agrees.
-- Never touch the `bruce` repo.
+- `bruce` repo: its code is proprietary, never edit or copy it. Description and topics are fine.
 - udayanwalvekar/udayanwalvekar has no license: ideas only, no code.
