@@ -1,4 +1,4 @@
-<!-- Written by scripts/build_readme.py every few hours. Edit profile.json or the script, not this file. -->
+<!-- Written by scripts/build_readme.py every week. Edit profile.json or the script, not this file. -->
 
 <picture><source media="(max-width: 1279px)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/banner/phone.svg"><img alt="Ankit Pandey" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/banner/desk.svg"></picture>
 
@@ -6,7 +6,7 @@
 
 🔥 Current streak: **5 days** · 🏆 Longest streak: **12 days** (26 Jan 2026 – 6 Feb 2026)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-dark-b32f562e.svg"><img alt="Contributions per day, last 31 days" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-light-e8429122.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-dark-b95610f7.svg"><img alt="Contributions per day, last 31 days" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-light-08cb4d68.svg"></picture>
 
 ## Projects
 
