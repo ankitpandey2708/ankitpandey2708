@@ -1,11 +1,11 @@
 name: Refresh profile
 
-# Every six hours: rewrite README.md and the contribution graph (scripts/build_readme.py) from profile.json,
+# Once a week: rewrite README.md and the contribution graph (scripts/build_readme.py) from profile.json,
 # GitHub's repo list and the public contribution calendar. If a source can't be read the script stops before
 # writing, and nothing is committed.
 on:
   schedule:
-    - cron: "17 */6 * * *" # off the hour, when GitHub's scheduler is less busy
+    - cron: "17 0 * * 1" # Mondays 00:17 UTC (05:47 IST), off the hour when GitHub's scheduler is less busy
   workflow_dispatch:
   push:
     branches: [main]

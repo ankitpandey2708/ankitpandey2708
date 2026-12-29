@@ -204,7 +204,7 @@ for old in glob.glob(os.path.join(ROOT, "activity", "*.svg")):
         os.remove(old)
 
 lines = [
-    "<!-- Written by scripts/build_readme.py every few hours. Edit profile.json or the script, not this file. -->",
+    "<!-- Written by scripts/build_readme.py every week. Edit profile.json or the script, not this file. -->",
     "",
     f'<picture><source media="(max-width: 1279px)" srcset="{RAW}banner/phone.svg">'
     f'<img alt="{config["name"]}" src="{RAW}banner/desk.svg"></picture>',
