@@ -6,8 +6,8 @@ GitHub profile README. `README.md` and `activity/` are generated: never edit the
 
 - `scripts/build_readme.py`: writes `README.md` and `activity/graph-{light,dark}-<hash>.svg` from `profile.json`, the
   GitHub repos API and the public contribution calendar. Stdlib only. Stops before writing if any source fails.
-- `scripts/build_banner.py`: draws `banner/{desk,phone}.svg`. Needs `pyfiglet`. Run only when the name changes.
-- `.github/workflows/refresh.yml`: runs build_readme weekly (Mon 00:17 UTC), on dispatch, and on pushes touching
+- `scripts/build_banner.py`: draws `banner/{desk,phone}.svg` from the GitHub display name. Needs `pyfiglet`.
+- `.github/workflows/refresh.yml`: runs both scripts weekly (Mon 00:17 UTC), on dispatch, and on pushes touching
   `profile.json` or `scripts/**`. Commits only if output changed.
 
 ## Repo rules (all read from GitHub)

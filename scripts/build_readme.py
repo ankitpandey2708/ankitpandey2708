@@ -194,6 +194,7 @@ def project_line(p):
 
 
 # ---------- read everything, then write ----------
+NAME = json.loads(get(f"https://api.github.com/users/{USER}", api=True)).get("name") or USER  # GitHub display name
 shown = projects()
 totals = {}
 for login in PROFILE["github_accounts"]:
@@ -222,7 +223,7 @@ lines = [
     "<!-- Written by scripts/build_readme.py every week. Edit profile.json or the script, not this file. -->",
     "",
     f'<picture><source media="(max-width: 1279px)" srcset="{RAW}banner/phone.svg">'
-    f'<img alt="{PROFILE["name"]}" src="{RAW}banner/desk.svg"></picture>',
+    f'<img alt="{NAME}" src="{RAW}banner/desk.svg"></picture>',
     "",
     f"**{PROFILE['role']}**",
     "",

@@ -10,6 +10,7 @@ the scheduled job doesn't need pyfiglet.
 
 import json
 import os
+import urllib.request
 
 import pyfiglet
 
@@ -82,7 +83,13 @@ def banner(blocks, width):
 
 
 if __name__ == "__main__":
-    name = json.load(open(os.path.join(ROOT, "profile.json"), encoding="utf-8"))["profile"]["name"].upper()
+    login = json.load(open(os.path.join(ROOT, "profile.json"), encoding="utf-8"))["profile"]["github_accounts"][0]
+    headers = {"User-Agent": "profile-banner", "Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    req = urllib.request.Request(f"https://api.github.com/users/{login}", headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        name = (json.loads(r.read()).get("name") or login).upper()  # the GitHub display name
     first, _, rest = name.partition(" ")
     os.makedirs(os.path.join(ROOT, "banner"), exist_ok=True)
     for file, blocks, width in (("desk.svg", [art(name)], 820), ("phone.svg", [art(first), art(rest)], 320)):

@@ -31,11 +31,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/build_readme.py
 
+      - name: Draw the name banner (from the GitHub display name)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pip install --quiet pyfiglet && python3 scripts/build_banner.py
+
       - name: Commit what changed
         run: |
-          if [ -z "$(git status --porcelain -- README.md activity)" ]; then echo "No change"; exit 0; fi
+          if [ -z "$(git status --porcelain -- README.md activity banner)" ]; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A README.md activity
+          git add -A README.md activity banner
           git commit -m "Refresh profile"
           git push
