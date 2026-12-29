@@ -37,7 +37,7 @@
 ### More
 
 - 💬 [**bruce**](https://github.com/ankitpandey2708/bruce "Open bruce on GitHub") - Claude Code in your WhatsApp: ask in your own chat, typed or by voice note; nothing goes to anyone without your yes
-- 🧩 [**batcave**](https://github.com/ankitpandey2708/batcave "Open batcave on GitHub") - Saved passwords for AI agents on Windows: a Windows port of Vault (github.com/udayanwalvekar/vault, MIT)
+- 🦇 [**batcave**](https://github.com/ankitpandey2708/batcave "Open batcave on GitHub") - Saved passwords for AI agents on Windows: a Windows port of Vault (github.com/udayanwalvekar/vault, MIT)
 - 🎬 [**owen-hart-accident-reconstruction**](https://github.com/ankitpandey2708/owen-hart-accident-reconstruction "Open owen-hart-accident-reconstruction on GitHub") - Code-generated forensic explainer video of the 1999 Owen Hart rigging accident (Blender, three.js, ffmpeg) for safety study
 
 ## Open source
