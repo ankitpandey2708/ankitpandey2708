@@ -1,39 +1,35 @@
 {
-  "_about": "How build_readme.py shows the profile. profile: who you are. projects.groups: one heading per group, in this order; each repo listed under it gets its title, emoji and line from here (no line: its GitHub description). Which public repos show and their order (most recently pushed first) come from GitHub. A public repo not listed anywhere goes under unlisted_repos.group with unlisted_repos.emoji and its GitHub description, or is left out if it has none. hidden_repos never show. A repo shows its stars once it has show_stars_from of them.",
+  "_about": "How build_readme.py shows the profile. Most of it lives on GitHub: a repo's line is its description, its group is the topic in groups (headings show in this order), and a repo with hide_topic never shows. Which public repos show and their order (most recently pushed first) come from GitHub too. A public repo with no group topic goes under ungrouped.heading; one with no description isn't shown. display: optional title and emoji per repo (title defaults to the repo name, emoji to ungrouped.emoji). A repo shows its stars once it has show_stars_from of them.",
   "profile": {
     "name": "Ankit Pandey",
     "role": "Product Manager · 6+ years",
     "github_accounts": ["ankitpandey2708"]
   },
-  "projects": {
-    "groups": {
-      "AI & agents": {
-        "pinpoint": { "title": "Pin Point", "emoji": "📌", "line": "Clients click and comment on your live page; Claude Code turns each comment into a draft pull request" },
-        "claude-web-research": { "title": "claude-web-research", "emoji": "🔎", "line": "Benchmark of full-page content extraction: Firefox DevTools MCP, Keenable, Firecrawl, Crawl4AI, Jina Reader" },
-        "vc-scout": { "title": "vc-scout", "emoji": "🕵️", "line": "Local-first CLI for VC deal sourcing: spots operators who quit to start companies" },
-        "vc-digest": { "title": "VC Digest", "emoji": "📰", "line": "Generates VC-style company profiles and industry reports with an LLM research loop" },
-        "md2linkedin": { "title": "md2linkedin", "emoji": "✍️" }
-      },
-      "Apps": {
-        "kharchakitab": { "title": "KharchaKitab", "emoji": "💰", "line": "Hinglish-first, voice-powered expense tracker: say \"chai 20 rupees\" and it's logged" },
-        "dhbvn-web": { "title": "DHBVN outages", "emoji": "⚡", "line": "Power outage information for southern Haryana districts like Faridabad" },
-        "hackernews": { "title": "HN Digest", "emoji": "🗞️", "line": "A curated Hacker News reader built with Phoenix LiveView" },
-        "feed_rank": { "title": "Feed Rank", "emoji": "🎯", "line": "A game that teaches why Wilson score beats raw percentages for ranking posts" },
-        "nifty_vs_gold": { "title": "Nifty vs Gold", "emoji": "📈", "line": "Gary Antonacci's Dual Momentum strategy, applied to Nifty and gold" }
-      },
-      "Developer tools": {
-        "envguard": { "title": "envguard", "emoji": "🛡️", "line": "Validates third-party API keys at deploy time and fails the build if one is revoked or missing" },
-        "subpass": { "title": "Subpass", "emoji": "🌐", "line": "Subdomain enumeration across 11 keyless OSINT sources, with live DNS and HTTP checks" },
-        "opensource": { "title": "ForkLift", "emoji": "🍴", "line": "Track your pull request contributions across GitHub" },
-        "gh-release": { "title": "GitHub Releases Dashboard", "emoji": "🚀", "line": "Release frequency, consistency and trends for any public GitHub repo" },
-        "oracle-kite": { "title": "oracle-kite", "emoji": "🪁" }
-      },
-      "More": {
-        "owen-hart-accident-reconstruction": { "title": "Owen Hart accident reconstruction", "emoji": "🎬" }
-      }
-    },
-    "unlisted_repos": { "group": "More", "emoji": "🧩" },
-    "hidden_repos": ["ankitpandey2708", "bruce", "ai_workflow", "python_scripts", "random"],
-    "show_stars_from": 1
+  "groups": [
+    { "heading": "AI & agents", "topic": "profile-ai" },
+    { "heading": "Apps", "topic": "profile-apps" },
+    { "heading": "Developer tools", "topic": "profile-devtools" },
+    { "heading": "More", "topic": "profile-more" }
+  ],
+  "hide_topic": "profile-hide",
+  "ungrouped": { "heading": "More", "emoji": "🧩" },
+  "show_stars_from": 1,
+  "display": {
+    "pinpoint": { "title": "Pin Point", "emoji": "📌" },
+    "claude-web-research": { "emoji": "🔎" },
+    "vc-scout": { "emoji": "🕵️" },
+    "vc-digest": { "title": "VC Digest", "emoji": "📰" },
+    "md2linkedin": { "emoji": "✍️" },
+    "kharchakitab": { "title": "KharchaKitab", "emoji": "💰" },
+    "dhbvn-web": { "title": "DHBVN outages", "emoji": "⚡" },
+    "hackernews": { "title": "HN Digest", "emoji": "🗞️" },
+    "feed_rank": { "title": "Feed Rank", "emoji": "🎯" },
+    "nifty_vs_gold": { "title": "Nifty vs Gold", "emoji": "📈" },
+    "envguard": { "emoji": "🛡️" },
+    "subpass": { "title": "Subpass", "emoji": "🌐" },
+    "opensource": { "title": "ForkLift", "emoji": "🍴" },
+    "gh-release": { "title": "GitHub Releases Dashboard", "emoji": "🚀" },
+    "oracle-kite": { "emoji": "🪁" },
+    "owen-hart-accident-reconstruction": { "title": "Owen Hart accident reconstruction", "emoji": "🎬" }
   }
 }

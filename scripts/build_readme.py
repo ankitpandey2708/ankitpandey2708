@@ -20,9 +20,9 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRANCH = sys.argv[1] if len(sys.argv) > 1 else "main"
 config = json.load(open(os.path.join(ROOT, "profile.json"), encoding="utf-8"))
-PROFILE, PROJECTS = config["profile"], config["projects"]
-GROUPS = list(PROJECTS["groups"])
-KNOWN = {repo: {**v, "group": group} for group, repos in PROJECTS["groups"].items() for repo, v in repos.items()}
+PROFILE = config["profile"]
+GROUPS = [g["heading"] for g in config["groups"]]
+GROUP_OF_TOPIC = {g["topic"]: g["heading"] for g in config["groups"]}
 USER = PROFILE["github_accounts"][0]
 RAW = f"https://github.com/{USER}/{USER}/raw/{BRANCH}/"
 
@@ -146,20 +146,21 @@ def span(a, b):
 # ---------- projects ----------
 def projects():
     repos = json.loads(get(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner&sort=pushed", api=True))
-    skip = set(PROJECTS["hidden_repos"])
     out = []
     for r in repos:
-        if r["private"] or r["fork"] or r["archived"] or r["name"] in skip:
+        topics = r.get("topics") or []
+        if r["private"] or r["fork"] or r["archived"] or r["name"] == USER or config["hide_topic"] in topics:
             continue
-        known = KNOWN.get(r["name"], {})
-        line = known.get("line") or " ".join((r.get("description") or "").split()).rstrip(".")
+        line = " ".join((r.get("description") or "").split()).rstrip(".")
         if not line:
-            print(f"::warning::{r['name']} has no line in profile.json and no GitHub description, so it isn't shown")
+            print(f"::warning::{r['name']} has no GitHub description, so it isn't shown")
             continue
+        look = config["display"].get(r["name"], {})
+        group = next((GROUP_OF_TOPIC[t] for t in topics if t in GROUP_OF_TOPIC), config["ungrouped"]["heading"])
         out.append({
-            "title": known.get("title", r["name"]),
-            "emoji": known.get("emoji", PROJECTS["unlisted_repos"]["emoji"]),
-            "group": known.get("group", PROJECTS["unlisted_repos"]["group"]),
+            "title": look.get("title", r["name"]),
+            "emoji": look.get("emoji", config["ungrouped"]["emoji"]),
+            "group": group,
             "line": line,
             "url": r["html_url"],
             "home": (r.get("homepage") or "").strip(),
@@ -172,7 +173,7 @@ def projects():
 
 def project_line(p):
     s = f'- {p["emoji"]} [**{md(p["title"])}**]({p["url"]} "Open {p["title"]} on GitHub")'
-    if p["stars"] >= PROJECTS["show_stars_from"]:
+    if p["stars"] >= config["show_stars_from"]:
         s += f' ({p["stars"]} star{"s" if p["stars"] != 1 else ""})'
     s += f' - {md(p["line"])}'
     if p["home"]:

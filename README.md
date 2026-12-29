@@ -6,13 +6,13 @@
 
 🔥 Current streak: **5 days** · 🏆 Longest streak: **12 days** (26 Jan 2026 – 6 Feb 2026)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-dark-b95610f7.svg"><img alt="Contributions per day, last 31 days" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-light-08cb4d68.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-dark-a43978f2.svg"><img alt="Contributions per day, last 31 days" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-light-73f08778.svg"></picture>
 
 ## Projects
 
 ### AI & agents
 
-- 🔎 [**claude-web-research**](https://github.com/ankitpandey2708/claude-web-research "Open claude-web-research on GitHub") - Benchmark of full-page content extraction: Firefox DevTools MCP, Keenable, Firecrawl, Crawl4AI, Jina Reader
+- 🔎 [**claude-web-research**](https://github.com/ankitpandey2708/claude-web-research "Open claude-web-research on GitHub") - Benchmark of full-page content extraction: firefox-devtools MCP, Keenable MCP, Firecrawl, Crawl4AI, Jina Reader
 - 🕵️ [**vc-scout**](https://github.com/ankitpandey2708/vc-scout "Open vc-scout on GitHub") - Local-first CLI for VC deal sourcing: spots operators who quit to start companies
 - 📰 [**VC Digest**](https://github.com/ankitpandey2708/vc-digest "Open VC Digest on GitHub") - Generates VC-style company profiles and industry reports with an LLM research loop
 - 📌 [**Pin Point**](https://github.com/ankitpandey2708/pinpoint "Open Pin Point on GitHub") - Clients click and comment on your live page; Claude Code turns each comment into a draft pull request
