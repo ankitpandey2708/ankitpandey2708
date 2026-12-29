@@ -160,7 +160,7 @@ def projects():
         look = config["display"].get(r["name"], {})
         group = next((GROUP_OF_TOPIC[t] for t in topics if t in GROUP_OF_TOPIC), config["ungrouped"]["heading"])
         out.append({
-            "title": look.get("title", r["name"]),
+            "title": r["name"],
             "emoji": look.get("emoji", config["ungrouped"]["emoji"]),
             "group": group,
             "line": line,

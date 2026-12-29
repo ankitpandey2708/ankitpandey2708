@@ -29,8 +29,8 @@ All of this is read from GitHub, not from `profile.json`:
   changes its topic, so the repos in that group must be retagged.
 - A repo with no group topic goes under `ungrouped.heading` ("More"), shown last, with no tag needed.
 - Within a group, repos are ordered most recently pushed first. Stars show from `show_stars_from`.
-- `display` in `profile.json` is optional per-repo `title` (defaults to the repo name) and `emoji` (defaults to
-  `ungrouped.emoji`). A homepage URL becomes a `live` link (`npm` for npmjs.com).
+- A repo shows under its GitHub name (no title overrides, by Ankit's choice). `display` in `profile.json` is an
+  optional `emoji` per repo (default `ungrouped.emoji`). A homepage URL becomes a `live` link (`npm` for npmjs.com).
 
 ## Page layout (top to bottom)
 
@@ -61,9 +61,9 @@ Then rebuild, commit, push. A push touching `profile.json` or `scripts/` trigger
 
 ## Ankit's preferences
 
-- **Zero maintenance.** No alerts, issues, reminders or required steps. He shouldn't have to remember topic names.
-  When he asks to "sort my new profile repos": find repos sitting under More, suggest a group (plus title/emoji for
-  `display`), add the topics with `gh repo edit <repo> --add-topic <topic>` after he agrees, then run the workflow.
+- **Zero maintenance.** No alerts, issues, reminders or required steps. Remembering topic names should never be needed.
+  When asked to "sort my new profile repos": find repos sitting under More, suggest a group (plus an emoji for
+  `display`), add the topics with `gh repo edit <repo> --add-topic <topic>` after Ankit agrees, then run the workflow.
 - Don't touch the `bruce` repo (proprietary; it has no description, so it stays hidden).
 - Visual style follows udayanwalvekar/udayanwalvekar (banner, grouped projects with emoji). That repo has no license:
   take ideas, not code.
