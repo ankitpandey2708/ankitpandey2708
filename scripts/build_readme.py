@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +28,7 @@ GROUPS = config["groups"] + [h for h in [config["ungrouped"]["heading"]] if h no
 GROUP_OF_TOPIC = {re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-"): g for g in config["groups"]}
 USER = PROFILE["github_accounts"][0]
 RAW = f"https://github.com/{USER}/{USER}/raw/{BRANCH}/"
+STARS_FROM = 1  # a project shows its star count once it has this many
 
 
 
@@ -146,6 +148,14 @@ def span(a, b):
 
 
 # ---------- projects ----------
+def split_emoji(text):
+    """("💰", "rest") when the description starts with an emoji and a space, else (None, text)."""
+    first, _, rest = text.partition(" ")
+    if first and rest and unicodedata.category(first[0]) == "So":
+        return first, rest
+    return None, text
+
+
 def projects():
     repos = json.loads(get(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner&sort=pushed", api=True))
     out = []
@@ -153,15 +163,14 @@ def projects():
         topics = r.get("topics") or []
         if r["private"] or r["fork"] or r["archived"] or r["name"] == USER:
             continue
-        line = " ".join((r.get("description") or "").split()).rstrip(".")
+        emoji, line = split_emoji(" ".join((r.get("description") or "").split()).rstrip("."))
         if not line:
             print(f"::notice::{r['name']} has no GitHub description, so it isn't shown")
             continue
-        look = config["display"].get(r["name"], {})
         group = next((GROUP_OF_TOPIC[t] for t in topics if t in GROUP_OF_TOPIC), config["ungrouped"]["heading"])
         out.append({
             "title": r["name"],
-            "emoji": look.get("emoji", config["ungrouped"]["emoji"]),
+            "emoji": emoji or config["ungrouped"]["emoji"],
             "group": group,
             "line": line,
             "url": r["html_url"],
@@ -175,7 +184,7 @@ def projects():
 
 def project_line(p):
     s = f'- {p["emoji"]} [**{md(p["title"])}**]({p["url"]} "Open {p["title"]} on GitHub")'
-    if p["stars"] >= config["show_stars_from"]:
+    if p["stars"] >= STARS_FROM:
         s += f' ({p["stars"]} star{"s" if p["stars"] != 1 else ""})'
     s += f' - {md(p["line"])}'
     if p["home"]:
