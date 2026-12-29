@@ -44,8 +44,8 @@
 <text x="1096.7" y="386" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#9198a1">27</text>
 <text x="1133.3" y="386" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#9198a1">28</text>
 <text x="1170.0" y="386" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#9198a1">29</text>
-<polygon points="70,360 70.0,360.0 106.7,360.0 143.3,360.0 180.0,360.0 216.7,360.0 253.3,357.7 290.0,285.8 326.7,130.3 363.3,232.4 400.0,169.8 436.7,104.8 473.3,315.9 510.0,360.0 546.7,353.0 583.3,353.0 620.0,353.0 656.7,334.5 693.3,339.1 730.0,285.8 766.7,360.0 803.3,276.5 840.0,360.0 876.7,357.7 913.3,360.0 950.0,360.0 986.7,360.0 1023.3,357.7 1060.0,100.2 1096.7,315.9 1133.3,271.8 1170.0,93.2 1170.0,360" fill="#D77757" fill-opacity=".22"/>
-<polyline points="70.0,360.0 106.7,360.0 143.3,360.0 180.0,360.0 216.7,360.0 253.3,357.7 290.0,285.8 326.7,130.3 363.3,232.4 400.0,169.8 436.7,104.8 473.3,315.9 510.0,360.0 546.7,353.0 583.3,353.0 620.0,353.0 656.7,334.5 693.3,339.1 730.0,285.8 766.7,360.0 803.3,276.5 840.0,360.0 876.7,357.7 913.3,360.0 950.0,360.0 986.7,360.0 1023.3,357.7 1060.0,100.2 1096.7,315.9 1133.3,271.8 1170.0,93.2" fill="none" stroke="#D77757" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="70,360 70.0,360.0 106.7,360.0 143.3,360.0 180.0,360.0 216.7,360.0 253.3,357.7 290.0,285.8 326.7,130.3 363.3,232.4 400.0,169.8 436.7,104.8 473.3,315.9 510.0,360.0 546.7,353.0 583.3,353.0 620.0,353.0 656.7,334.5 693.3,339.1 730.0,285.8 766.7,360.0 803.3,276.5 840.0,360.0 876.7,357.7 913.3,360.0 950.0,360.0 986.7,360.0 1023.3,357.7 1060.0,100.2 1096.7,315.9 1133.3,271.8 1170.0,95.5 1170.0,360" fill="#D77757" fill-opacity=".22"/>
+<polyline points="70.0,360.0 106.7,360.0 143.3,360.0 180.0,360.0 216.7,360.0 253.3,357.7 290.0,285.8 326.7,130.3 363.3,232.4 400.0,169.8 436.7,104.8 473.3,315.9 510.0,360.0 546.7,353.0 583.3,353.0 620.0,353.0 656.7,334.5 693.3,339.1 730.0,285.8 766.7,360.0 803.3,276.5 840.0,360.0 876.7,357.7 913.3,360.0 950.0,360.0 986.7,360.0 1023.3,357.7 1060.0,100.2 1096.7,315.9 1133.3,271.8 1170.0,95.5" fill="none" stroke="#D77757" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="70.0" cy="360.0" r="4.5" fill="#D77757" stroke="#0d1117" stroke-width="2"><title>0 on 2026-11-29</title></circle>
 <circle cx="106.7" cy="360.0" r="4.5" fill="#D77757" stroke="#0d1117" stroke-width="2"><title>0 on 2026-11-30</title></circle>
 <circle cx="143.3" cy="360.0" r="4.5" fill="#D77757" stroke="#0d1117" stroke-width="2"><title>0 on 2026-12-01</title></circle>
@@ -76,6 +76,6 @@
 <circle cx="1060.0" cy="100.2" r="4.5" fill="#D77757" stroke="#0d1117" stroke-width="2"><title>112 on 2026-12-26</title></circle>
 <circle cx="1096.7" cy="315.9" r="4.5" fill="#D77757" stroke="#0d1117" stroke-width="2"><title>19 on 2026-12-27</title></circle>
 <circle cx="1133.3" cy="271.8" r="4.5" fill="#D77757" stroke="#0d1117" stroke-width="2"><title>38 on 2026-12-28</title></circle>
-<circle cx="1170.0" cy="93.2" r="4.5" fill="#D77757" stroke="#0d1117" stroke-width="2"><title>115 on 2026-12-29</title></circle>
+<circle cx="1170.0" cy="95.5" r="4.5" fill="#D77757" stroke="#0d1117" stroke-width="2"><title>114 on 2026-12-29</title></circle>
 <text x="600.0" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#9198a1" fill-opacity=".7">Days</text>
 </svg>

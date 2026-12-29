@@ -21,9 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRANCH = sys.argv[1] if len(sys.argv) > 1 else "main"
 config = json.load(open(os.path.join(ROOT, "profile.json"), encoding="utf-8"))
 PROFILE = config["profile"]
-GROUPS = config["groups"]
+# Headings in order; repos with no group topic go under the ungrouped heading, last, with no tag needed
+GROUPS = config["groups"] + [h for h in [config["ungrouped"]["heading"]] if h not in config["groups"]]
 # A group's GitHub topic is its heading made topic-safe: "AI & agents" -> ai-agents, "Developer tools" -> developer-tools
-GROUP_OF_TOPIC = {re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-"): g for g in GROUPS}
+GROUP_OF_TOPIC = {re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-"): g for g in config["groups"]}
 USER = PROFILE["github_accounts"][0]
 RAW = f"https://github.com/{USER}/{USER}/raw/{BRANCH}/"
 
@@ -150,11 +151,11 @@ def projects():
     out = []
     for r in repos:
         topics = r.get("topics") or []
-        if r["private"] or r["fork"] or r["archived"] or r["name"] == USER or config["hide_topic"] in topics:
+        if r["private"] or r["fork"] or r["archived"] or r["name"] == USER:
             continue
         line = " ".join((r.get("description") or "").split()).rstrip(".")
         if not line:
-            print(f"::warning::{r['name']} has no GitHub description, so it isn't shown")
+            print(f"::notice::{r['name']} has no GitHub description, so it isn't shown")
             continue
         look = config["display"].get(r["name"], {})
         group = next((GROUP_OF_TOPIC[t] for t in topics if t in GROUP_OF_TOPIC), config["ungrouped"]["heading"])
