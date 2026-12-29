@@ -21,8 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRANCH = sys.argv[1] if len(sys.argv) > 1 else "main"
 config = json.load(open(os.path.join(ROOT, "profile.json"), encoding="utf-8"))
 PROFILE = config["profile"]
-GROUPS = [g["heading"] for g in config["groups"]]
-GROUP_OF_TOPIC = {g["topic"]: g["heading"] for g in config["groups"]}
+GROUPS = config["groups"]
+# A group's GitHub topic is its heading made topic-safe: "AI & agents" -> ai-agents, "Developer tools" -> developer-tools
+GROUP_OF_TOPIC = {re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-"): g for g in GROUPS}
 USER = PROFILE["github_accounts"][0]
 RAW = f"https://github.com/{USER}/{USER}/raw/{BRANCH}/"
 

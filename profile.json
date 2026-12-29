@@ -1,16 +1,11 @@
 {
-  "_about": "How build_readme.py shows the profile. Most of it lives on GitHub: a repo's line is its description, its group is the topic in groups (headings show in this order), and a repo with hide_topic never shows. Which public repos show and their order (most recently pushed first) come from GitHub too. A public repo with no group topic goes under ungrouped.heading; one with no description isn't shown. display: optional title and emoji per repo (title defaults to the repo name, emoji to ungrouped.emoji). A repo shows its stars once it has show_stars_from of them.",
+  "_about": "How build_readme.py shows the profile. Most of it lives on GitHub: a repo's line is its description, its group comes from a topic made from a heading in groups (lowercase, spaces and symbols as hyphens: \"AI & agents\" is ai-agents; headings show in this order), and a repo with hide_topic never shows. Which public repos show and their order (most recently pushed first) come from GitHub too. A public repo with no group topic goes under ungrouped.heading; one with no description isn't shown. display: optional title and emoji per repo (title defaults to the repo name, emoji to ungrouped.emoji). A repo shows its stars once it has show_stars_from of them.",
   "profile": {
     "name": "Ankit Pandey",
     "role": "Product Manager · 6+ years",
     "github_accounts": ["ankitpandey2708"]
   },
-  "groups": [
-    { "heading": "AI & agents", "topic": "profile-ai" },
-    { "heading": "Apps", "topic": "profile-apps" },
-    { "heading": "Developer tools", "topic": "profile-devtools" },
-    { "heading": "More", "topic": "profile-more" }
-  ],
+  "groups": ["AI & agents", "Apps", "Developer tools", "More"],
   "hide_topic": "profile-hide",
   "ungrouped": { "heading": "More", "emoji": "🧩" },
   "show_stars_from": 1,
