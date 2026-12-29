@@ -6,7 +6,7 @@
 
 🔥 Current streak: **5 days** · 🏆 Longest streak: **12 days** (26 Jan 2026 – 6 Feb 2026)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-dark-a43978f2.svg"><img alt="Contributions per day, last 31 days" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-light-73f08778.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-dark-96795181.svg"><img alt="Contributions per day, last 31 days" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-light-80e7b5da.svg"></picture>
 
 ## Projects
 
