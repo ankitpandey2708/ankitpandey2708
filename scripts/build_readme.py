@@ -20,7 +20,10 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRANCH = sys.argv[1] if len(sys.argv) > 1 else "main"
 config = json.load(open(os.path.join(ROOT, "profile.json"), encoding="utf-8"))
-USER = config["accounts"][0]
+PROFILE, PROJECTS = config["profile"], config["projects"]
+GROUPS = list(PROJECTS["groups"])
+KNOWN = {repo: {**v, "group": group} for group, repos in PROJECTS["groups"].items() for repo, v in repos.items()}
+USER = PROFILE["github_accounts"][0]
 RAW = f"https://github.com/{USER}/{USER}/raw/{BRANCH}/"
 
 
@@ -143,20 +146,20 @@ def span(a, b):
 # ---------- projects ----------
 def projects():
     repos = json.loads(get(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner&sort=pushed", api=True))
-    skip = set(config["skip"])
+    skip = set(PROJECTS["hidden_repos"])
     out = []
     for r in repos:
         if r["private"] or r["fork"] or r["archived"] or r["name"] in skip:
             continue
-        known = config["projects"].get(r["name"], {})
+        known = KNOWN.get(r["name"], {})
         line = known.get("line") or " ".join((r.get("description") or "").split()).rstrip(".")
         if not line:
             print(f"::warning::{r['name']} has no line in profile.json and no GitHub description, so it isn't shown")
             continue
         out.append({
             "title": known.get("title", r["name"]),
-            "emoji": known.get("emoji", config["new_project_emoji"]),
-            "group": known.get("group", config["groups"][-1]),
+            "emoji": known.get("emoji", PROJECTS["unlisted_repos"]["emoji"]),
+            "group": known.get("group", PROJECTS["unlisted_repos"]["group"]),
             "line": line,
             "url": r["html_url"],
             "home": (r.get("homepage") or "").strip(),
@@ -169,7 +172,7 @@ def projects():
 
 def project_line(p):
     s = f'- {p["emoji"]} [**{md(p["title"])}**]({p["url"]} "Open {p["title"]} on GitHub")'
-    if p["stars"] >= config["stars_from"]:
+    if p["stars"] >= PROJECTS["show_stars_from"]:
         s += f' ({p["stars"]} star{"s" if p["stars"] != 1 else ""})'
     s += f' - {md(p["line"])}'
     if p["home"]:
@@ -181,7 +184,7 @@ def project_line(p):
 # ---------- read everything, then write ----------
 shown = projects()
 totals = {}
-for login in config["accounts"]:
+for login in PROFILE["github_accounts"]:
     for date, n in calendar(login).items():
         totals[date] = totals.get(date, 0) + n
 total = sum(totals.values())
@@ -207,9 +210,9 @@ lines = [
     "<!-- Written by scripts/build_readme.py every week. Edit profile.json or the script, not this file. -->",
     "",
     f'<picture><source media="(max-width: 1279px)" srcset="{RAW}banner/phone.svg">'
-    f'<img alt="{config["name"]}" src="{RAW}banner/desk.svg"></picture>',
+    f'<img alt="{PROFILE["name"]}" src="{RAW}banner/desk.svg"></picture>',
     "",
-    f"**{config['role']}**",
+    f"**{PROFILE['role']}**",
     "",
     streak_line,
     "",
@@ -218,7 +221,7 @@ lines = [
     "",
     "## Projects",
 ]
-for group in config["groups"]:
+for group in GROUPS:
     rows = [p for p in shown if p["group"] == group]
     if rows:
         lines += ["", f"### {group}", ""] + [project_line(p) for p in rows]

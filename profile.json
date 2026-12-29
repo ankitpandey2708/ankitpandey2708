@@ -1,28 +1,39 @@
 {
-  "_about": "How build_readme.py shows the profile. Which public repos show and their order (most recently pushed first) come from GitHub; a repo listed here gets its title, emoji, group and line from here (line falls back to the GitHub description). A public repo not listed here shows under the last group with new_project_emoji and its GitHub description, or is left out if it has none. Repos in skip never show. Stars show once a repo has stars_from of them.",
-  "name": "Ankit Pandey",
-  "role": "Product Manager · 6+ years",
-  "accounts": ["ankitpandey2708"],
-  "stars_from": 1,
-  "groups": ["AI & agents", "Apps", "Developer tools", "More"],
-  "projects": {
-    "pinpoint": { "title": "Pin Point", "emoji": "📌", "group": "AI & agents", "line": "Clients click and comment on your live page; Claude Code turns each comment into a draft pull request" },
-    "claude-web-research": { "title": "claude-web-research", "emoji": "🔎", "group": "AI & agents", "line": "Benchmark of full-page content extraction: Firefox DevTools MCP, Keenable, Firecrawl, Crawl4AI, Jina Reader" },
-    "vc-scout": { "title": "vc-scout", "emoji": "🕵️", "group": "AI & agents", "line": "Local-first CLI for VC deal sourcing: spots operators who quit to start companies" },
-    "vc-digest": { "title": "VC Digest", "emoji": "📰", "group": "AI & agents", "line": "Generates VC-style company profiles and industry reports with an LLM research loop" },
-    "md2linkedin": { "title": "md2linkedin", "emoji": "✍️", "group": "AI & agents" },
-    "kharchakitab": { "title": "KharchaKitab", "emoji": "💰", "group": "Apps", "line": "Hinglish-first, voice-powered expense tracker: say \"chai 20 rupees\" and it's logged" },
-    "dhbvn-web": { "title": "DHBVN outages", "emoji": "⚡", "group": "Apps", "line": "Power outage information for southern Haryana districts like Faridabad" },
-    "hackernews": { "title": "HN Digest", "emoji": "🗞️", "group": "Apps", "line": "A curated Hacker News reader built with Phoenix LiveView" },
-    "feed_rank": { "title": "Feed Rank", "emoji": "🎯", "group": "Apps", "line": "A game that teaches why Wilson score beats raw percentages for ranking posts" },
-    "nifty_vs_gold": { "title": "Nifty vs Gold", "emoji": "📈", "group": "Apps", "line": "Gary Antonacci's Dual Momentum strategy, applied to Nifty and gold" },
-    "envguard": { "title": "envguard", "emoji": "🛡️", "group": "Developer tools", "line": "Validates third-party API keys at deploy time and fails the build if one is revoked or missing" },
-    "subpass": { "title": "Subpass", "emoji": "🌐", "group": "Developer tools", "line": "Subdomain enumeration across 11 keyless OSINT sources, with live DNS and HTTP checks" },
-    "opensource": { "title": "ForkLift", "emoji": "🍴", "group": "Developer tools", "line": "Track your pull request contributions across GitHub" },
-    "gh-release": { "title": "GitHub Releases Dashboard", "emoji": "🚀", "group": "Developer tools", "line": "Release frequency, consistency and trends for any public GitHub repo" },
-    "oracle-kite": { "title": "oracle-kite", "emoji": "🪁", "group": "Developer tools" },
-    "owen-hart-accident-reconstruction": { "title": "Owen Hart accident reconstruction", "emoji": "🎬", "group": "More" }
+  "_about": "How build_readme.py shows the profile. profile: who you are. projects.groups: one heading per group, in this order; each repo listed under it gets its title, emoji and line from here (no line: its GitHub description). Which public repos show and their order (most recently pushed first) come from GitHub. A public repo not listed anywhere goes under unlisted_repos.group with unlisted_repos.emoji and its GitHub description, or is left out if it has none. hidden_repos never show. A repo shows its stars once it has show_stars_from of them.",
+  "profile": {
+    "name": "Ankit Pandey",
+    "role": "Product Manager · 6+ years",
+    "github_accounts": ["ankitpandey2708"]
   },
-  "new_project_emoji": "🧩",
-  "skip": ["ankitpandey2708", "bruce", "ai_workflow", "python_scripts", "random"]
+  "projects": {
+    "groups": {
+      "AI & agents": {
+        "pinpoint": { "title": "Pin Point", "emoji": "📌", "line": "Clients click and comment on your live page; Claude Code turns each comment into a draft pull request" },
+        "claude-web-research": { "title": "claude-web-research", "emoji": "🔎", "line": "Benchmark of full-page content extraction: Firefox DevTools MCP, Keenable, Firecrawl, Crawl4AI, Jina Reader" },
+        "vc-scout": { "title": "vc-scout", "emoji": "🕵️", "line": "Local-first CLI for VC deal sourcing: spots operators who quit to start companies" },
+        "vc-digest": { "title": "VC Digest", "emoji": "📰", "line": "Generates VC-style company profiles and industry reports with an LLM research loop" },
+        "md2linkedin": { "title": "md2linkedin", "emoji": "✍️" }
+      },
+      "Apps": {
+        "kharchakitab": { "title": "KharchaKitab", "emoji": "💰", "line": "Hinglish-first, voice-powered expense tracker: say \"chai 20 rupees\" and it's logged" },
+        "dhbvn-web": { "title": "DHBVN outages", "emoji": "⚡", "line": "Power outage information for southern Haryana districts like Faridabad" },
+        "hackernews": { "title": "HN Digest", "emoji": "🗞️", "line": "A curated Hacker News reader built with Phoenix LiveView" },
+        "feed_rank": { "title": "Feed Rank", "emoji": "🎯", "line": "A game that teaches why Wilson score beats raw percentages for ranking posts" },
+        "nifty_vs_gold": { "title": "Nifty vs Gold", "emoji": "📈", "line": "Gary Antonacci's Dual Momentum strategy, applied to Nifty and gold" }
+      },
+      "Developer tools": {
+        "envguard": { "title": "envguard", "emoji": "🛡️", "line": "Validates third-party API keys at deploy time and fails the build if one is revoked or missing" },
+        "subpass": { "title": "Subpass", "emoji": "🌐", "line": "Subdomain enumeration across 11 keyless OSINT sources, with live DNS and HTTP checks" },
+        "opensource": { "title": "ForkLift", "emoji": "🍴", "line": "Track your pull request contributions across GitHub" },
+        "gh-release": { "title": "GitHub Releases Dashboard", "emoji": "🚀", "line": "Release frequency, consistency and trends for any public GitHub repo" },
+        "oracle-kite": { "title": "oracle-kite", "emoji": "🪁" }
+      },
+      "More": {
+        "owen-hart-accident-reconstruction": { "title": "Owen Hart accident reconstruction", "emoji": "🎬" }
+      }
+    },
+    "unlisted_repos": { "group": "More", "emoji": "🧩" },
+    "hidden_repos": ["ankitpandey2708", "bruce", "ai_workflow", "python_scripts", "random"],
+    "show_stars_from": 1
+  }
 }

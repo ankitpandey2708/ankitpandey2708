@@ -82,7 +82,7 @@ def banner(blocks, width):
 
 
 if __name__ == "__main__":
-    name = json.load(open(os.path.join(ROOT, "profile.json"), encoding="utf-8"))["name"].upper()
+    name = json.load(open(os.path.join(ROOT, "profile.json"), encoding="utf-8"))["profile"]["name"].upper()
     first, _, rest = name.partition(" ")
     os.makedirs(os.path.join(ROOT, "banner"), exist_ok=True)
     for file, blocks, width in (("desk.svg", [art(name)], 820), ("phone.svg", [art(first), art(rest)], 320)):
