@@ -4,14 +4,16 @@
 
 **Product Manager · 6+ years**
 
-🔥 Current streak: **5 days** · 🏆 Longest streak: **12 days** (26 Jan 2026 – 6 Feb 2026)
+🔥 Current streak: **6 days** · 🏆 Longest streak: **12 days** (26 Jan 2026 – 6 Feb 2026)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-dark-13144bbb.svg"><img alt="Contributions per day, last 31 days" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-light-2bbe4fe7.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-dark-9b6ca615.svg"><img alt="Contributions per day, last 31 days" src="https://github.com/ankitpandey2708/ankitpandey2708/raw/main/activity/graph-light-7575514f.svg"></picture>
 
 ## Projects
 
 ### AI & agents
 
+- 🦇 [**batcave**](https://github.com/ankitpandey2708/batcave "Open batcave on GitHub") - Lets AI agents (Claude Code, Codex) sign in to websites, type 2FA codes and hand in your documents, without ever seeing the passwords, codes or files. Runs on your Mac or Windows PC, no cloud; everything is sealed with post-quantum encryption (ML-KEM plus P-256)
+- 💬 [**bruce**](https://github.com/ankitpandey2708/bruce "Open bruce on GitHub") - Claude Code in your WhatsApp: ask in your own chat, typed or by voice note; nothing goes to anyone without your yes
 - 🔎 [**claude-web-research**](https://github.com/ankitpandey2708/claude-web-research "Open claude-web-research on GitHub") - Benchmark of full-page content extraction: firefox-devtools MCP, Keenable MCP, Firecrawl, Crawl4AI, Jina Reader
 - 🕵️ [**vc-scout**](https://github.com/ankitpandey2708/vc-scout "Open vc-scout on GitHub") - Local-first CLI for VC deal sourcing: spots operators who quit to start companies
 - 📰 [**vc-digest**](https://github.com/ankitpandey2708/vc-digest "Open vc-digest on GitHub") - Generates VC-style company profiles and industry reports with an LLM research loop
@@ -36,8 +38,6 @@
 
 ### More
 
-- 💬 [**bruce**](https://github.com/ankitpandey2708/bruce "Open bruce on GitHub") - Claude Code in your WhatsApp: ask in your own chat, typed or by voice note; nothing goes to anyone without your yes
-- 🦇 [**batcave**](https://github.com/ankitpandey2708/batcave "Open batcave on GitHub") - Saved passwords for AI agents on Windows: a Windows port of Vault (github.com/udayanwalvekar/vault, MIT)
 - 🎬 [**owen-hart-accident-reconstruction**](https://github.com/ankitpandey2708/owen-hart-accident-reconstruction "Open owen-hart-accident-reconstruction on GitHub") - Code-generated forensic explainer video of the 1999 Owen Hart rigging accident (Blender, three.js, ffmpeg) for safety study
 
 ## Open source
